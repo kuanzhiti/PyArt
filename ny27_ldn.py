@@ -282,7 +282,7 @@ class Show:
             splat(self.trail, pos + rng.normal(0, .35, pos.shape),
                   self.colour * (twinkle * min(1, (t - 5) * 1.5) * .3)[:, None])
         if t >= 10.8 and not self.fallen:             # ...then crumble and fall
-            i = rng.choice(len(self.text), 2600, replace=False)
+            i = rng.choice(len(self.text), min(2600, len(self.text)), replace=False)
             self.sparks.add(self.text[i], rng.normal(0, 16, (len(i), 2)),
                             self.colour[i], 2.8, .7, .5)
             self.fallen = True
